@@ -16,7 +16,6 @@ O token vale 24 horas. Sem token ou com token inválido, as rotas protegidas res
 | Método | Rota | Login | Descrição |
 |---|---|---|---|
 | POST | `/api/auth/login` | não | Entra com agência, conta e senha; devolve o token |
-| GET | `/api/config/tema` | não | Tema padrão e se o tema acadêmico está disponível |
 | POST | `/api/boletos/ocr` | sim | Lê imagem/PDF: linha digitável e campos impressos, com fonte e confiança |
 | POST | `/api/boletos/analisar` | sim | Valida e analisa um boleto; devolve nota, nível, verificações e explicação |
 | POST | `/api/boletos/{boletoId}/explicacao-ia` | sim | Explicação reescrita pela IA (ou a das regras) |
@@ -38,10 +37,6 @@ Rotas com `{boletoId}` só funcionam para boletos **do próprio usuário**; de o
 { "token": "eyJhbGciOiJIUzUxMiJ9…", "nome": "João Silva", "agencia": "0001", "conta": "12345-6" }
 ```
 **401** `{ "erro": "Agência, conta ou senha incorretos." }`
-
-## GET `/api/config/tema`
-**200** `{ "padrao": "proprio", "academicoDisponivel": true }`
-(`academicoDisponivel` é `true` só quando a pasta `marca-academica` com os logotipos existe.)
 
 ## POST `/api/boletos/ocr`
 `multipart/form-data` com o campo **`arquivo`** (PNG, JPG ou PDF; até 10 MB, 40 megapixels e 10 páginas; o tipo é

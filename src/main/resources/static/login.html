@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrar — Boleto Seguro</title>
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-  <script src="/js/tema.js"></script>
   <script src="/js/preferencias.js"></script>
   <link rel="stylesheet" href="/vendor/bootstrap-5.3.3/bootstrap.min.css">
   <link rel="stylesheet" href="/css/boleto-seguro.css">
@@ -31,7 +30,7 @@
 
     <div class="login-logo">
       <h1 class="visually-hidden">Entrar no Boleto Seguro</h1>
-      <div id="login-marca"></div>
+      <img src="/img/logo-boleto-seguro.svg" class="logo-proprio" alt="Boleto Seguro">
       <span class="badge-academico" id="login-aviso">Protótipo acadêmico — nenhuma transação financeira real</span>
     </div>
 
@@ -80,15 +79,6 @@
     </div>
 
   </div>
-
-  <!-- Aparece só quando os logotipos acadêmicos estão disponíveis no servidor -->
-  <fieldset class="seletor-tema d-none" id="seletor-tema">
-    <legend>Identidade visual:</legend>
-    <div class="seletor-tema__opcoes">
-      <label><input type="radio" name="tema" value="proprio"> Boleto Seguro</label>
-      <label><input type="radio" name="tema" value="academico"> Bradesco (acadêmico)</label>
-    </div>
-  </fieldset>
 </main>
 
 <script src="/js/api.js"></script>
@@ -97,19 +87,6 @@
   // Se já logado, vai para home
   if (API.getToken()) window.location.href = '/home.html';
 
-  function renderizarMarca() {
-    const academico = Tema.atual() === 'academico';
-    document.getElementById('login-marca').innerHTML = academico
-      ? '<img src="/marca-academica/logo-horizontal.png" class="logo-bradesco" alt="Bradesco">' +
-        '<p class="login-logo__produto">Boleto Seguro</p>'
-      : '<img src="/img/logo-boleto-seguro.svg" class="logo-proprio" alt="Boleto Seguro">';
-    document.getElementById('login-aviso').textContent = academico
-      ? 'Protótipo acadêmico — Anhembi Morumbi × Bradesco. Nenhuma transação financeira real.'
-      : 'Protótipo acadêmico — nenhuma transação financeira real';
-    document.querySelectorAll('input[name="tema"]').forEach((r) => { r.checked = r.value === Tema.atual(); });
-  }
-  renderizarMarca();
-  document.addEventListener('temachange', renderizarMarca);
   Preferencias.montarControles(document.getElementById('login-preferencias'));
 
   // As preferências ficam recolhidas atrás de um botão só; o estado aberto/fechado é lembrado
@@ -130,11 +107,6 @@
       'Ouvir esta página', { compacto: true, classe: 'btn-acess', id: 'btn-ouvir-pagina' });
   }
 
-  Tema.config.then((cfg) => {
-    if (cfg.academicoDisponivel) document.getElementById('seletor-tema').classList.remove('d-none');
-  });
-  document.querySelectorAll('input[name="tema"]').forEach((r) =>
-    r.addEventListener('change', () => Tema.definir(r.value)));
 
   Mascara.aplicar(document.getElementById('agencia'), 'agencia');
   Mascara.aplicar(document.getElementById('conta'), 'conta');

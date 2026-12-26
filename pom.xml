@@ -8,10 +8,10 @@
         <version>4.1.1</version>
         <relativePath/>
     </parent>
-    <groupId>br.com.bradesco</groupId>
-    <artifactId>analiseboleto</artifactId>
+    <groupId>br.com.boletoseguro</groupId>
+    <artifactId>boleto-seguro</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>bradesco-analiseboleto</name>
+    <name>boleto-seguro</name>
     <description>Boleto Seguro — Protótipo acadêmico de prevenção a fraudes em boletos</description>
 
     <properties>

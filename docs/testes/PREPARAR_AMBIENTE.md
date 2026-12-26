@@ -23,13 +23,11 @@ Faltando o `por`, baixe `por.traineddata` em https://github.com/tesseract-ocr/te
 
 ## 2. Pegar o código
 
-Na pasta onde você já tem o projeto (`analise-boleto`):
 ```powershell
-git fetch origin
-git checkout checkpoint3
-git pull
+git clone <endereço do repositório> boleto-seguro
+cd boleto-seguro
 ```
-Primeira vez, sem o projeto: `git clone <endereço do repositório>` e depois os comandos acima dentro da pasta.
+Se já tem o projeto, basta `git pull` dentro da pasta.
 
 ## 3. Banco de dados
 
@@ -65,8 +63,6 @@ Os segredos ficam num arquivo **só seu**, fora do Git:
 
 ## 5. Opcionais
 
-- **Tema acadêmico Bradesco:** os logotipos já vêm no repositório, na pasta `marca-academica/`
-  (uso acadêmico autorizado pela professora, só para a apresentação). Sem ela, o sistema usa só o tema próprio — o resto funciona igual.
 - **IA (OpenAI):** sem chave tudo funciona, e a explicação vem "das regras". Para testar a IA, use **a sua própria chave**
   (não compartilhem chaves em grupo). No PowerShell, em qualquer pasta:
   ```powershell
@@ -81,7 +77,7 @@ cd analise-boleto
 .\mvnw.cmd test               # testes automáticos: devem passar todos (0 falhas)
 .\mvnw.cmd spring-boot:run    # sobe o sistema
 ```
-Quando aparecer `Started BradescoAnaliseboletoApplication`, abra http://localhost:8080.
+Quando aparecer `Started BoletoSeguroApplication`, abra http://localhost:8080.
 
 Usuários de demonstração (fictícios):
 
@@ -95,7 +91,7 @@ Usuários de demonstração (fictícios):
 ```powershell
 python docs\testes\teste_fumaca.py
 ```
-Deve terminar com `12/12 verificações OK` (a leitura de foto precisa do Tesseract; a consulta de CNPJ, de internet).
+Deve terminar com `11/11 verificações OK` (a leitura de foto precisa do Tesseract; a consulta de CNPJ, de internet).
 
 ## 7. Testar e mandar o resultado
 

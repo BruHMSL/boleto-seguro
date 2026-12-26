@@ -1,5 +1,5 @@
 // Preferências de leitura: tamanho do texto, alto contraste e "ler ao apontar" (voz).
-// Carregado no <head> (como tema.js) para aplicar antes de a página aparecer.
+// Carregado no <head> para aplicar antes de a página aparecer.
 // São opcionais: a acessibilidade essencial (teclado, leitor de tela, contraste AA) não depende delas.
 (function () {
   const NIVEIS = [87.5, 100, 112.5, 125, 150]; // % do tamanho do texto

@@ -36,8 +36,6 @@ renomeado para `.png`
 - [ ] Login com Ag `0001` / Conta `12345-6` / Senha `senha123`
 - [ ] Senha errada → mensagem de erro, sem travar
 - [ ] Botão de olho mostra/esconde a senha
-- [ ] Seletor "Identidade visual" (só aparece com os logotipos em `marca-academica`) troca o tema sem recarregar
-- [ ] Fechar e abrir o navegador → o tema escolhido continua
 - [ ] Aviso "Protótipo acadêmico" aparece em todas as telas
 - [ ] **Sair** volta ao login; abrir `/home.html` depois disso → volta ao login
 
@@ -129,7 +127,7 @@ Use um **mesmo CPF** de beneficiário inventado nos três usuários (ex.: `111.4
 - [ ] Site inteiro **só com o teclado** (Tab, Shift+Tab, Enter, Espaço, Esc); contorno de foco sempre visível
 - [ ] Primeiro Tab de cada tela mostra "Pular para o conteúdo"
 - [ ] **A− / A / A+** mudam o texto em todas as telas e a escolha continua depois de recarregar
-- [ ] **Alto contraste** (meio círculo) deixa tudo preto e branco; desligar volta ao tema
+- [ ] **Alto contraste** (meio círculo) deixa tudo preto e branco; desligar volta às cores normais
 - [ ] **Ouvir esta página** (alto-falante no topo, em todas as telas e no celular) lê a tela dizendo o que é cada item;
       **Esc** ou o mesmo botão param
 - [ ] **Ler ao apontar** (ícone de mão) ligado: ao passar o mouse, fala botões, textos e um boleto inteiro do histórico

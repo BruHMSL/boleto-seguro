@@ -22,7 +22,7 @@ dados lidos e recebe uma nota de risco de 0 a 100 com explicação em linguagem 
 - **Denunciar boleto:** quem analisar um boleto com o mesmo CPF/CNPJ vê quantas pessoas denunciaram (nunca quem).
 - **Acessibilidade** (objetivo WCAG 2.2 AA): teclado, leitor de tela, alto contraste, texto até 150%,
   "Ouvir esta página" e "Ler ao apontar".
-- Histórico com filtros, confirmação **simulada** e dois temas visuais (identidade própria e tema acadêmico).
+- Histórico com filtros e confirmação **simulada**.
 
 | Importar | Conferir | Resultado |
 |---|---|---|
@@ -39,7 +39,7 @@ dados lidos e recebe uma nota de risco de 0 a 100 com explicação em linguagem 
 - **Não analisa contas de consumo** (luz, água, gás, telefone, tributos — boletos de arrecadação, que começam com 8 e têm
   48 números). Elas são reconhecidas (digitadas, por foto ou PDF) e recusadas com uma explicação. Motivo: seguem outro
   padrão Febraban, sem banco nem (em geral) vencimento no código, então quase nenhuma verificação se aplica. Detalhes e
-  como seria a evolução em [`ESTADO_DO_PROJETO.md`](ESTADO_DO_PROJETO.md#10-limitações-conhecidas-decisões-conscientes).
+  como seria a evolução em [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md#limitações-conhecidas).
 - **Não paga nada:** a confirmação é simulada.
 
 ## Tecnologias
@@ -65,13 +65,12 @@ Para testar: [`docs/testes/`](docs/testes/)
 
 | Documento | Conteúdo |
 |---|---|
-| [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) | Componentes, fluxos de importação e análise, implantação, decisões, segurança |
+| [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) | Componentes, fluxos de importação e análise, implantação, decisões, segurança, limitações e próximos passos |
 | [`docs/MODELO_DE_DADOS.md`](docs/MODELO_DE_DADOS.md) | MER/DER do banco real e dicionário de dados |
 | [`docs/API.md`](docs/API.md) | Rotas da API REST com exemplos reais |
 | [`docs/diagramas/`](docs/diagramas/) | Diagramas em PNG (arquitetura, fluxos, implantação, MER e DER) para slides |
 | [`docs/scripts/LIMPAR_DADOS.md`](docs/scripts/LIMPAR_DADOS.md) | Limpar os dados de teste do banco antes de apresentar |
 | [`docs/testes/ROTEIRO_DE_TESTES.md`](docs/testes/ROTEIRO_DE_TESTES.md) | Roteiro de testes manuais |
-| [`ESTADO_DO_PROJETO.md`](ESTADO_DO_PROJETO.md) | O que está implementado, limitações e próximos passos |
 | `/acessibilidade.html` (no sistema) | Recursos e declaração de acessibilidade |
 
 ## Privacidade e segurança, em resumo
@@ -86,6 +85,4 @@ Bruno Henrique · Heitor Cabral de Brito · Miguel Antonio dos Santos Silva
 
 Orientação: Profa. Cassilene Assis
 
-Projeto desenvolvido para a Universidade Anhembi Morumbi, em atividade acadêmica com o Bradesco.
-Os logotipos do Bradesco (pasta `marca-academica/`, tema acadêmico) são usados com autorização restrita a esta atividade
-acadêmica, só para a apresentação; este é um trabalho acadêmico, sem vínculo oficial com o banco.
+Projeto desenvolvido na Universidade Anhembi Morumbi (atividade A3 — Ciência da Computação).

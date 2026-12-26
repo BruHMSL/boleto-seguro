@@ -1,14 +1,13 @@
 /* Boleto Seguro — Protótipo acadêmico
  *
- * Um único sistema, duas identidades visuais. Os componentes usam só os tokens (--color-*);
- * cada tema redefine os tokens no seu bloco [data-theme]. O tema é aplicado em <html> por /js/tema.js.
+ * Os componentes usam só os tokens (--color-*), definidos em :root e redefinidos pela preferência de alto contraste.
  *
- * ATENÇÃO: cada bloco de tema deve declarar TODAS as cores, em hexadecimal.
+ * ATENÇÃO: cada bloco de cores deve declarar TODAS as cores, em hexadecimal.
  * O teste ContrasteTemasTest lê estes blocos e mede o contraste (WCAG 2.2 AA) dos pares usados nas telas.
  */
 
-/* === TEMA PRÓPRIO — Boleto Seguro (padrão) === */
-:root, [data-theme="proprio"] {
+/* === CORES — Boleto Seguro === */
+:root {
   --color-primary: #0B1F3B;
   --color-on-primary: #FFFFFF;
   --color-action: #1366D6;
@@ -47,48 +46,8 @@
   --color-risk-alto: #B42318;
 }
 
-/* === TEMA ACADÊMICO — Bradesco (uso acadêmico autorizado; logotipos fora do repositório) === */
-[data-theme="academico"] {
-  --color-primary: #CC092F;
-  --color-on-primary: #FFFFFF;
-  --color-action: #CC092F;
-  --color-action-hover: #A30726;
-  --color-on-action: #FFFFFF;
-  --color-action-soft: #FCEBEE;
-  --color-action-text: #CC092F;
-  --color-bg: #F5F5F7;
-  --color-surface: #FFFFFF;
-  --color-surface-alt: #F0F0F2;
-  --color-text: #1F2937;
-  --color-muted: #4B5563;
-  --color-border: #E2E2E6;
-  --color-border-strong: #84848C;
-  --color-focus: #8A001F;
-  --color-header-bg: #CC092F;
-  --color-on-header: #FFFFFF;
-  --color-header-muted: #FFE3E8;
-  --color-header-focus: #FFFFFF;
-  --color-nav-bg: #FFFFFF;
-  --color-nav-text: #1F2937;
-  --color-nav-hover: #FCEBEE;
-  --color-nav-active-bg: #CC092F;
-  --color-on-nav-active: #FFFFFF;
-  --color-nav-focus: #8A001F;
-  --color-success: #12805C;
-  --color-success-text: #0F7A4F;
-  --color-success-soft: #E6F4EE;
-  --color-warning-text: #8A4100;
-  --color-warning-soft: #FEF6E0;
-  --color-warning-border: #D99A00;
-  --color-danger: #B42318;
-  --color-danger-soft: #FDECEC;
-  --color-risk-baixo: #0F7A4F;
-  --color-risk-medio: #A84A05;
-  --color-risk-alto: #B42318;
-}
-
-/* === ALTO CONTRASTE (preferência do usuário; vale sobre qualquer um dos temas) ===
- * Fica depois dos dois temas: mesma especificidade, então estes valores prevalecem.
+/* === ALTO CONTRASTE (preferência do usuário; vale sobre as cores padrão) ===
+ * Fica depois do bloco :root: mesma especificidade, então estes valores prevalecem.
  * Preto e branco, contornos fortes e amarelo para o foco sobre fundos escuros. */
 [data-contraste="alto"] {
   --color-primary: #000000;
@@ -229,20 +188,6 @@ a:hover { color: var(--color-action-hover); }
 }
 .app-topo__marca:hover { color: var(--color-on-header); }
 .logo-proprio { height: 40px; width: auto; display: block; }
-/* Logotipo Bradesco em versão negativa (branca) sobre o vermelho do cabeçalho */
-.logo-bradesco { height: 26px; width: auto; display: block; }
-.app-topo .logo-bradesco { filter: brightness(0) invert(1); }
-.app-topo__divisor {
-  width: 1px;
-  height: 28px;
-  background: currentColor;
-  opacity: 0.45;
-}
-.app-topo__produto {
-  font-weight: 600;
-  font-size: 1.05rem;
-  white-space: nowrap;
-}
 .aviso-prototipo {
   display: inline-flex;
   align-items: center;
@@ -458,13 +403,6 @@ kbd { background: var(--color-surface-alt); color: var(--color-text); border: 1p
   margin-bottom: 1.5rem;
 }
 .login-logo .logo-proprio { height: 64px; margin: 0 auto 0.75rem; }
-.login-logo .logo-bradesco { height: 40px; margin: 0 auto 0.5rem; }
-.login-logo__produto {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin: 0 0 0.5rem;
-}
 .badge-academico {
   display: inline-block;
   font-size: 0.78rem;
@@ -482,30 +420,6 @@ kbd { background: var(--color-surface-alt); color: var(--color-text); border: 1p
   font-size: 0.85rem;
   margin-top: 1.5rem;
 }
-.seletor-tema {
-  width: 100%;
-  max-width: 420px;
-  border: 0;
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--color-on-primary);
-  font-size: 0.85rem;
-}
-/* legend flutuando com largura total fica DENTRO da caixa (sem float o navegador a desenha sobre a borda) */
-.seletor-tema legend {
-  float: left;
-  width: 100%;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin: 0 0 0.25rem;
-  padding: 0;
-}
-.seletor-tema__opcoes { clear: both; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.seletor-tema label { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; min-height: 32px; }
-.seletor-tema input { accent-color: var(--color-on-primary); width: 1.05rem; height: 1.05rem; }
-.seletor-tema :focus-visible { outline-color: var(--color-on-primary); }
 
 /* === FORMULÁRIOS === */
 .form-label { color: var(--color-text); }
@@ -1067,8 +981,6 @@ kbd { background: var(--color-surface-alt); color: var(--color-text); border: 1p
   .app-topo__barra { padding: 0.5rem 1rem; gap: 0.5rem; }
   .app-topo__ola { display: none; }
   .logo-proprio { height: 34px; }
-  .logo-bradesco { height: 20px; }
-  .app-topo__divisor, .app-topo__produto { display: none; }
   .titulo-pagina { font-size: 1.35rem; }
   .login-card { padding: 1.75rem 1.25rem; }
   .score-value { font-size: 2.8rem; }

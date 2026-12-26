@@ -1,5 +1,5 @@
 # Boleto Seguro — Como executar localmente
-> Protótipo acadêmico | Checkpoint 2 | Anhembi Morumbi × Bradesco
+> Protótipo acadêmico | Universidade Anhembi Morumbi
 
 ---
 
@@ -16,7 +16,7 @@
 ## 1. Instalar e configurar o PostgreSQL
 
 1. Execute o instalador do PostgreSQL com as opções padrão
-2. Defina uma senha para o usuário `postgres` (ex: `bradesco123`)
+2. Defina uma senha para o usuário `postgres` (ex: `postgres123`)
 3. Após instalar, abra o **pgAdmin 4** ou o **SQL Shell (psql)** e execute:
    ```sql
    CREATE DATABASE boleto_seguro;
@@ -182,25 +182,6 @@ mesmo documento vê só **quantas pessoas** denunciaram (nem quem, nem o texto).
 
 ---
 
-## 8.1 Identidade visual: tema próprio e tema acadêmico Bradesco
-
-O sistema tem dois temas com as mesmas telas e o mesmo backend; só mudam cores e logotipo (tokens CSS em `css/boleto-seguro.css`).
-
-- **Tema próprio (Boleto Seguro)** — padrão, azul-marinho. Funciona sem nenhuma configuração.
-- **Tema acadêmico (Bradesco)** — uso acadêmico autorizado. Os logotipos do Bradesco ficam na pasta
-  `marca-academica/` na raiz do projeto (uso acadêmico autorizado pela professora, só para a apresentação; também vão para a imagem do Render):
-  - `logo-horizontal.png` — logotipo horizontal (cabeçalho e login)
-  - `logo-vertical.png` — logotipo vertical (reservado)
-
-Com a pasta presente, aparece na tela de login o seletor **Identidade visual**. Sem ela, o tema acadêmico fica indisponível
-e o sistema usa sempre o tema próprio. Opcional no `application.properties`:
-```properties
-boleto.seguro.tema.padrao=proprio                    # ou academico (só vale se os logotipos existirem)
-boleto.seguro.tema.academico.pasta=marca-academica   # outra pasta, se preferir
-```
-
----
-
 ## 8.2 Acessibilidade
 
 Objetivo: WCAG 2.2 nível AA (verificado por testes, não é certificação). Detalhes e declaração na página `/acessibilidade.html`
@@ -210,7 +191,7 @@ Objetivo: WCAG 2.2 nível AA (verificado por testes, não é certificação). De
   No computador ficam no cabeçalho; no celular, dentro do menu ☰.
 - Leitura em voz alta **sob demanda** (Web Speech API) na conferência e no resultado, com "Parar leitura" e tecla Esc.
 - Navegação completa pelo teclado, link "Pular para o conteúdo", foco visível, erros ligados aos campos (`aria-invalid`).
-- Testes: `ContrasteTemasTest` mede o contraste dos dois temas e do alto contraste; a auditoria com axe-core e o fluxo
+- Testes: `ContrasteTemasTest` mede o contraste das cores padrão e do alto contraste; a auditoria com axe-core e o fluxo
   só pelo teclado estão registrados nas evidências do Checkpoint 3.
 
 ---
@@ -252,7 +233,6 @@ boleto.seguro.brasilapi.timeout-ms=5000
 | POST | /api/boletos/{id}/confirmar | Confirma (simulado) | JWT |
 | GET | /api/historico | Histórico do usuário | JWT |
 | POST | /api/boletos/ocr | Lê imagem/PDF: linha digitável e campos impressos, com origem e confiança de cada um | JWT |
-| GET | /api/config/tema | Tema padrão e se o tema acadêmico está disponível | Não |
 | GET | /api/instituicoes | Tabela local de instituições (código → nome) | JWT |
 | POST | /api/boletos/{id}/denunciar | Denuncia o beneficiário de um boleto do próprio usuário | JWT |
 | POST | /api/boletos/{id}/explicacao-ia | Explicação reescrita pela IA (ou a das regras) | JWT |
@@ -262,8 +242,8 @@ boleto.seguro.brasilapi.timeout-ms=5000
 ## 10. Estrutura do projeto
 
 ```
-src/main/java/br/com/bradesco/analiseboleto/
-├── BradescoAnaliseboletoApplication.java   # Main
+src/main/java/br/com/boletoseguro/
+├── BoletoSeguroApplication.java            # Main
 ├── componentes/DataSeeder.java             # Seed de usuários de teste
 ├── controladores/                          # REST Controllers
 │   ├── AuthControlador.java
@@ -284,7 +264,7 @@ src/main/java/br/com/bradesco/analiseboleto/
 src/main/resources/static/
 ├── login.html, home.html, pagar-boleto.html
 ├── resultado.html, confirmacao.html, historico.html
-├── css/boleto-seguro.css                   # Tema Bradesco
+├── css/boleto-seguro.css                   # Cores (tokens) e estilos
 └── js/api.js                               # Comunicação com API
 ```
 

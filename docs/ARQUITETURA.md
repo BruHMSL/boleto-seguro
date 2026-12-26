@@ -114,13 +114,12 @@ flowchart TB
         A1["mvnw spring-boot:run<br/>porta 8080"] --> P1[("PostgreSQL local")]
         A1 --> T1["Tesseract (Windows)"]
         CFG["config/application.properties<br/>(segredos locais, fora do Git)"] -.-> A1
-        LOGO["marca-academica/<br/>(logos Bradesco, uso acadêmico)"] -.-> A1
     end
     subgraph Render["Render (opcional)"]
         A2["Contêiner Docker<br/>Java 21 + Tesseract por<br/>HTTPS automático"] --> P2[("PostgreSQL gerenciado<br/>só rede interna")]
         ENV["Variáveis de ambiente<br/>DB_*, JWT_SECRET, OPENAI_API_KEY"] -.-> A2
     end
-    GH["GitHub<br/>(sem segredos, sem logos)"] -- "render.yaml" --> Render
+    GH["GitHub<br/>(sem segredos)"] -- "render.yaml" --> Render
 ```
 
 ## Decisões de projeto
@@ -131,7 +130,7 @@ flowchart TB
 | Conferência humana obrigatória antes da análise | OCR e IA erram; nenhum dado lido automaticamente é aceito sem o "Conferi os dados" |
 | Dados públicos (CNPJ) mostrados como indício, não prova | A Receita mostra se a empresa existe, não quem recebe o dinheiro do boleto (isso só a CIP/NPC confirmaria) |
 | Denúncia com 1 voto = só atenção | Uma pessoa sozinha não pode prejudicar uma empresa com denúncias falsas |
-| Dois temas por variáveis CSS, um só código | Identidade própria pública; tema acadêmico Bradesco com os logotipos de `marca-academica/` (uso acadêmico autorizado) |
+| Cores por variáveis CSS (tokens) | Uma só identidade visual, com a preferência de alto contraste redefinindo só os tokens; o contraste é medido por teste (WCAG 2.2 AA) |
 | Migrações versionadas (Flyway) + `ddl-auto=validate` | O banco da nuvem nasce igual ao local; mudança de tabela só por migração revisável |
 
 ## Segurança e privacidade
@@ -150,13 +149,46 @@ flowchart TB
 ## Acessibilidade (WCAG 2.2 AA como objetivo verificado)
 
 HTML semântico, rótulos ligados aos campos, `aria-invalid`, anúncios com `aria-live`, foco visível, "Pular para o conteúdo",
-navegação completa por teclado, contraste medido por teste automático (dois temas + alto contraste), preferências de
+navegação completa por teclado, contraste medido por teste automático (cores padrão + alto contraste), preferências de
 texto (até 150%) e alto contraste, "Ouvir esta página" e "Ler ao apontar" (Web Speech API, sempre sob demanda).
 Detalhes e declaração em `/acessibilidade.html`.
 
 ## Testes automatizados
 
-`mvnw test` — 104 testes (JUnit 5): validação da linha, motor de risco, leitura (PDF, código de barras, OCR real quando
+`mvnw test` — 111 testes (JUnit 5): validação da linha, motor de risco, leitura (PDF, código de barras, OCR real quando
 instalado, limites e timeout), extração de campos, consulta de CNPJ com servidor falso (200, 404, 429, 5xx, timeout,
 disjuntor, cache), IA com servidor falso (privacidade e descarte de respostas perigosas), denúncias, persistência,
 migrações validadas contra as entidades e contraste das cores.
+
+## Limitações conhecidas
+
+- **Quem recebe o dinheiro não é confirmado.** Só a base de boletos registrados (CIP/NPC) confirmaria; o protótipo não a acessa.
+  O CNPJ na Receita mostra existência e situação da empresa, não a titularidade do boleto.
+- **Boletos de arrecadação** (contas de luz, água, gás, telefone e tributos) não são analisados. O sistema os
+  **reconhece** — pela linha digitada (começa com 8 e tem 48 números) e também por foto ou PDF, pelo código de barras —
+  e mostra: *"Este parece ser um boleto de arrecadação (...). O Boleto Seguro analisa somente boletos bancários de
+  cobrança (47 números)."* Nada é gravado. Por que ficou de fora:
+  - seguem **outro padrão Febraban**: no lugar do banco, o código traz o segmento (energia, água, telefone, órgão público)
+    e a **empresa que cobra** (concessionária) — a verificação "é o banco que você esperava?" não se aplica;
+  - o **vencimento em geral não vem no código**, então não há como comparar com o impresso;
+  - os **dígitos verificadores** são calculados de outro jeito (Módulo 10 ou 11 conforme o 3º dígito, em 4 blocos de 11);
+  - é um canal com menos golpes de boleto adulterado do que o boleto de cobrança, foco do projeto.
+
+  **Como seria a evolução** (não implementada): validar os 4 blocos e o dígito geral; conferir o valor impresso contra o
+  do código; mostrar o segmento (ex.: "conta de energia"); identificar a empresa pelo código Febraban (ou CNPJ, em alguns
+  segmentos) e alertar quando não bater com o nome impresso. Mexe na leitura, na validação e no motor de risco, por isso
+  ficou para depois da entrega.
+- **OCR depende da qualidade da imagem** e do Tesseract com o idioma português instalado; fotos muito ruins pedem digitação.
+- **Denúncias não são verificadas** e a base é só a deste protótipo.
+- **IA opcional:** depende de chave e créditos da OpenAI; sem ela, tudo funciona com o texto das regras.
+- **Máscara da conta aceita só números** (em alguns bancos o dígito da conta pode ser uma letra, como "P").
+- **Testes com leitores de tela por usuários reais** (NVDA, TalkBack, VoiceOver) ainda não foram feitos; houve teste
+  preliminar com NVDA pela equipe.
+- **Pagamento simulado:** nenhum valor é movimentado.
+
+## Próximos passos
+
+1. Teste com usuários de leitores de tela (NVDA, TalkBack, VoiceOver).
+2. Boletos de arrecadação (ver Limitações).
+3. Consulta a fontes oficiais de boletos registrados, mediante convênio.
+4. Agente com Spring AI usando o histórico de análises.

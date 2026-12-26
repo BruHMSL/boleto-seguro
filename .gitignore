@@ -39,6 +39,5 @@ config/application.properties
 # Arquivos de sistema do macOS
 .DS_Store
 
-# Material de entrega dos checkpoints (post, roteiro do vídeo e derivados): fica fora do Git, na pasta
-# Desktop\Boleto_Seguro_Checkpoint3\08_ENTREGA_CHECKPOINT3
+# Material de apresentação (fica fora do Git)
 docs/apresentacao/

@@ -9,7 +9,7 @@ services:
     runtime: docker
     plan: free
     region: virginia
-    healthCheckPath: /api/config/tema
+    healthCheckPath: /login.html
     envVars:
       - key: DB_HOST
         fromDatabase:

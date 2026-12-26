@@ -11,4 +11,3 @@ boleto.seguro.jwt.secret=TROQUE_POR_UM_TEXTO_ALEATORIO_COM_MAIS_DE_32_CARACTERES
 # Opcionais (descomente se precisar):
 # spring.datasource.url=jdbc:postgresql://localhost:5432/boleto_seguro
 # boleto.seguro.tesseract.caminho=C:/Program Files/Tesseract-OCR/tesseract.exe
-# boleto.seguro.tema.padrao=academico

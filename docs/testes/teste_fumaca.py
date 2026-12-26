@@ -34,7 +34,7 @@ def chamar(caminho, token=None, corpo=None, bruto=None, tipo='application/json')
 
 for _ in range(150):
     try:
-        urllib.request.urlopen(BASE + '/api/config/tema', timeout=3)
+        urllib.request.urlopen(BASE + '/login.html', timeout=3)
         break
     except Exception:
         time.sleep(2)
@@ -45,7 +45,6 @@ def ok(nome, condicao, extra=''):
     print(('OK   ' if condicao else 'FALHA') + f' {nome} {extra}')
 
 s, d, ms = chamar('/login.html'); ok('página de login', s == 200, f'{ms}ms')
-s, d, ms = chamar('/api/config/tema'); ok('config do tema', s == 200, str(d))
 s, d, _ = chamar('/api/auth/login', corpo={'agencia': '0001', 'conta': '12345-6', 'senha': 'senha123'})
 token = d.get('token') if isinstance(d, dict) else None
 ok('login', s == 200 and token)

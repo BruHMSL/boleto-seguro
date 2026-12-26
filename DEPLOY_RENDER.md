@@ -20,8 +20,7 @@ O repositório já tem tudo o que o Render precisa:
 | OCR (Tesseract) de fotos e prints | ✅, porém **mais lento** no plano gratuito (pouca CPU) |
 | Consulta de CNPJ (BrasilAPI), instituição pelo código | ✅ |
 | IA (leitura difícil com `gpt-4o` e explicação reescrita com `gpt-4o-mini`) | ✅ se `OPENAI_API_KEY` estiver em **Environment** (veja os problemas comuns) |
-| Acessibilidade, voz, temas, celular (câmera) | ✅ (HTTPS do Render ajuda a câmera do celular) |
-| **Tema acadêmico Bradesco** | ✅ os logotipos (`marca-academica/`) vão na imagem; uso acadêmico autorizado pela professora, só para a apresentação. O site fica no ar só durante o período de apresentação |
+| Acessibilidade, voz, celular (câmera) | ✅ (HTTPS do Render ajuda a câmera do celular) |
 
 ## Limites do plano gratuito (confira em https://render.com/docs/free)
 
@@ -36,10 +35,9 @@ O repositório já tem tudo o que o Render precisa:
 ### 1. Código no GitHub
 O Render publica a partir de um repositório do GitHub. O caminho mais simples é o **seu repositório próprio**:
 ```powershell
-cd "C:\Users\Windows 11\Desktop\A3Bradesco\analise-boleto"
-git remote rename origin heitor
+cd boleto-seguro
 git remote add origin https://github.com/SEU-USUARIO/boleto-seguro.git
-git push -u origin checkpoint3:main
+git push -u origin main
 ```
 Antes do push, confira que nada sensível vai junto (deve aparecer **só** o `.example` e o `src/main/resources/application.properties`, que não tem segredos):
 ```powershell
@@ -58,9 +56,9 @@ git ls-files | Select-String "application.properties"
 - Login com Ag `0001` / Conta `12345-6` / Senha `senha123` (usuários de demonstração criados no primeiro início).
 - Teste de fumaça automático (na sua máquina):
   ```powershell
-  python "C:\Users\Windows 11\Desktop\Boleto_Seguro_Checkpoint3\06_TESTES\teste_fumaca.py" https://boleto-seguro.onrender.com
+  python docs\testes\teste_fumaca.py https://boleto-seguro.onrender.com
   ```
-- Depois, a seção 10 do roteiro de testes (`06_TESTES\ROTEIRO_DE_TESTES.md`), inclusive pelo celular no 4G.
+- Depois, a seção 10 do roteiro de testes (`docs/testes/ROTEIRO_DE_TESTES.md`), inclusive pelo celular no 4G.
 
 ### 4. Logs e problemas comuns
 No painel do serviço → **Logs**.
@@ -77,7 +75,7 @@ No painel do serviço → **Logs**.
 
 ## Publicação feita (23/11/2026)
 
-- Endereço: https://boleto-seguro-ca8q.onrender.com — teste de fumaça 12/12 OK, explicação gerada pela IA.
+- Publicado durante o período de apresentação (plano gratuito); teste de fumaça todo OK, explicação gerada pela IA.
 - Tempos medidos no plano gratuito: PDF ~6 s; foto nítida ~22 s; foto borrada (IA `gpt-4o` em paralelo com o OCR) ~40–50 s.
   O navegador espera até 130 s; o servidor encerra a leitura em 80 s (`BOLETO_SEGURO_LEITURA_PRAZO_SEGUNDOS`).
 

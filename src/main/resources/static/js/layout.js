@@ -19,11 +19,6 @@ const Layout = {
   },
 
   marca() {
-    if (Tema.atual() === 'academico') {
-      return `<img src="/marca-academica/logo-horizontal.png" class="logo-bradesco" alt="Bradesco">
-        <span class="app-topo__divisor" aria-hidden="true"></span>
-        <span class="app-topo__produto">Boleto Seguro</span>`;
-    }
     return '<img src="/img/logo-boleto-seguro-negativo.svg" class="logo-proprio" alt="Boleto Seguro">';
   },
 
@@ -116,8 +111,6 @@ const Layout = {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') Layout.fecharMenu(); });
     // Ao alargar a janela o menu volta a ser lateral fixo
     matchMedia('(min-width: 992px)').addEventListener('change', (e) => { if (e.matches) Layout.fecharMenu(); });
-    // O servidor pode trocar o tema depois do carregamento (ex.: logotipos acadêmicos indisponíveis)
-    document.addEventListener('temachange', () => Layout.renderizarTopo());
   },
 };
 
